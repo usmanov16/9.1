@@ -1,42 +1,27 @@
-import React from 'react'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Home from "./pages/Home"
-import About from './pages/About'
-import Contact from './pages/Contact'
-import MainLayout from './layouts/MainLayout'
 
+
+
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Footer from "./components/Footer";
 
 function App() {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <MainLayout/>,
-      children: [
-        {
-          index: true,
-          element: <Home/>,
-        },
-        {
-          path: "/about/:id",
-          element: <About/>,
-        },
-        {
-          path: "/contact",
-          element: <Contact/>
-        }
-      ]
+  return (
+    <Router>
+      <div className="flex flex-col min-h-screen">
+        
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about/:id" element={<About />} />
+          </Routes>
+        </main>
 
-    },
-    {
-      path: "/about",
-      element: <About/>
-    },
-    {
-      path: "/contact",
-      element: <Contact/>
-    }
-  ])
- return <RouterProvider router={router}/>
+        <Footer />
+      </div>
+    </Router>
+  );
 }
 
-export default App
+export default App;
